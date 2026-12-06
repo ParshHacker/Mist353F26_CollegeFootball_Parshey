@@ -1,0 +1,69 @@
+/* Design tokens. One accent color; green/red are only for wins, losses and pick results. */
+:root {
+  /* Neutrals */
+  --gray-0: #ffffff;
+  --gray-25: #fbfbfc;
+  --gray-50: #f6f6f7;
+  --gray-100: #eeeef0;
+  --gray-150: #e7e7ea;
+  --gray-200: #dfdfe3;
+  --gray-300: #c9c9cf;
+  --gray-400: #9d9da6;
+  --gray-500: #71717b;
+  --gray-600: #55555e;
+  --gray-700: #3d3d45;
+  --gray-800: #27272d;
+  --gray-900: #17171b;
+
+  /* The accent: swap these four values to re-theme the app */
+  --accent: #2a4fc7;
+  --accent-hover: #2343ad;
+  --accent-soft: #eef1fc;
+  --accent-text: #2140a6;
+
+  /* Outcomes */
+  --win: #187a3c;
+  --win-soft: #e9f6ee;
+  --loss: #b42318;
+  --loss-soft: #fdf0ef;
+
+  /* Roles */
+  --text: var(--gray-900);
+  --text-subtle: var(--gray-600);
+  --text-muted: var(--gray-500);
+  --border: var(--gray-200);
+  --border-strong: var(--gray-300);
+  --surface: var(--gray-0);
+  --surface-sunken: var(--gray-50);
+  --page: var(--gray-50);
+
+  /* Type */
+  --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+    sans-serif;
+  --text-xs: 12px;
+  --text-sm: 13px;
+  --text-base: 14px;
+  --text-md: 15px;
+  --text-lg: 18px;
+  --text-xl: 24px;
+
+  /* Shape */
+  --radius-sm: 6px;
+  --radius: 8px;
+  --radius-lg: 12px;
+  --shadow-card: 0 1px 2px rgb(16 16 20 / 0.04);
+  --shadow-raised: 0 1px 2px rgb(16 16 20 / 0.08), 0 0 0 1px rgb(16 16 20 / 0.05);
+  --shadow-popover: 0 12px 32px -8px rgb(16 16 20 / 0.2), 0 0 0 1px rgb(16 16 20 / 0.08);
+
+  /* Motion (Emil Kowalski's curves: strong ease-out for UI, ease-in-out for movement on screen) */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --press-scale: 0.97;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    /* keep fades and color changes, drop movement */
+    --press-scale: 1;
+  }
+}

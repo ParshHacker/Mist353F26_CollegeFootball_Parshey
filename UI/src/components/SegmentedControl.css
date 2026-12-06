@@ -1,0 +1,110 @@
+.segmented {
+  --pad: 3px;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--count), minmax(0, 1fr));
+  padding: var(--pad);
+  border-radius: calc(var(--radius) + 2px);
+  background: var(--gray-100);
+  isolation: isolate;
+}
+
+.segmented-indicator {
+  position: absolute;
+  z-index: -1;
+  top: var(--pad);
+  bottom: var(--pad);
+  left: var(--pad);
+  width: calc((100% - 2 * var(--pad)) / var(--count));
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-raised);
+  transform: translateX(calc(var(--index) * 100%));
+}
+
+/* Picking a winner: the highlight moves across, so it uses ease-in-out (movement on screen) */
+.segmented[data-animate] .segmented-indicator {
+  transition:
+    transform 200ms var(--ease-in-out),
+    opacity 150ms ease;
+}
+
+.segmented[data-empty] .segmented-indicator {
+  opacity: 0;
+}
+
+.segmented-option {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  padding: 0 12px;
+  border-radius: var(--radius);
+  color: var(--text-muted);
+  text-align: center;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 150ms ease;
+}
+
+.segmented-option[data-checked] {
+  color: var(--text);
+}
+
+.segmented-option:has(:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: -1px;
+}
+
+.segmented[aria-disabled] .segmented-option {
+  cursor: default;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .segmented:not([aria-disabled]) .segmented-option:not([data-checked]):hover {
+    color: var(--text);
+  }
+}
+
+.segmented-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.segmented-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 550;
+}
+
+.segmented-caption {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+/* Sizes */
+.segmented-sm .segmented-option {
+  height: 28px;
+  font-size: var(--text-sm);
+}
+
+.segmented-md .segmented-option {
+  height: 34px;
+}
+
+.segmented-lg .segmented-option {
+  height: 54px;
+  font-size: var(--text-md);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .segmented[data-animate] .segmented-indicator {
+    transition: opacity 150ms ease;
+  }
+}
