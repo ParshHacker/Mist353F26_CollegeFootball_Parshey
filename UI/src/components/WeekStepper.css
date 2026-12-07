@@ -1,0 +1,26 @@
+.week-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Fixed width, so the arrows stay put as the label changes */
+.week-stepper-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 150px;
+  min-height: 34px; /* the same with the placeholder label as with a real one */
+  line-height: 1.25;
+}
+
+.week-stepper-title {
+  font-weight: 600;
+}
+
+.week-stepper-range {
+  min-height: 1.25em;
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}

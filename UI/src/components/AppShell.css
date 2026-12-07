@@ -1,0 +1,145 @@
+.shell {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.shell-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgb(255 255 255 / 0.92);
+  backdrop-filter: saturate(180%) blur(10px);
+  -webkit-backdrop-filter: saturate(180%) blur(10px);
+  border-bottom: 1px solid var(--border);
+  padding-top: env(safe-area-inset-top);
+}
+
+.shell-header-inner {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 24px;
+  max-width: 1080px;
+  height: 56px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius);
+  background: var(--gray-900);
+  color: #fff;
+}
+
+.brand-name {
+  font-size: var(--text-md);
+}
+
+.shell-nav {
+  display: flex;
+  align-items: stretch;
+  gap: 4px;
+  height: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.shell-nav::-webkit-scrollbar {
+  display: none;
+}
+
+/* Navigation is used constantly, so the active state switches instantly (no animation) */
+.shell-nav-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  font-size: var(--text-base);
+  font-weight: 550;
+  color: var(--text-muted);
+  white-space: nowrap;
+  transition: color 150ms ease;
+}
+
+.shell-nav-link.active {
+  color: var(--text);
+}
+
+.shell-nav-link.active::after {
+  content: '';
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: -1px;
+  height: 2px;
+  border-radius: 2px 2px 0 0;
+  background: var(--gray-900);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .shell-nav-link:hover {
+    color: var(--text);
+  }
+}
+
+.shell-user {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.shell-user-name {
+  max-width: 160px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--text-sm);
+  color: var(--text-subtle);
+}
+
+.shell-main {
+  flex: 1;
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 28px 24px 64px;
+  padding-bottom: calc(64px + env(safe-area-inset-bottom));
+}
+
+/* Narrow screens: brand + user on the first row, the nav scrolls sideways on the second */
+@media (max-width: 760px) {
+  .shell-header-inner {
+    grid-template-columns: 1fr auto;
+    grid-template-rows: 52px 44px;
+    height: auto;
+    gap: 0 12px;
+    padding: 0 16px;
+  }
+  .shell-nav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    margin: 0 -16px;
+    padding: 0 6px;
+  }
+  .shell-user-name {
+    display: none;
+  }
+  .shell-main {
+    padding: 20px 16px 48px;
+  }
+}

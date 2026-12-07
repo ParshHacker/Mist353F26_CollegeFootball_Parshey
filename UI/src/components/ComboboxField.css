@@ -1,0 +1,156 @@
+.combo-group-input {
+  position: relative;
+}
+
+.combo-input {
+  padding-right: 64px;
+}
+
+.combo-actions {
+  position: absolute;
+  top: 0;
+  right: 4px;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+}
+
+.combo-icon-button {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-muted);
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .combo-icon-button:hover {
+    background: var(--gray-100);
+    color: var(--text);
+  }
+}
+
+.combo-positioner {
+  z-index: 50;
+  outline: none;
+}
+
+/* Opens from the field it belongs to: transform-origin follows the trigger */
+.combo-popup {
+  width: var(--anchor-width);
+  max-width: var(--available-width);
+  min-width: 240px;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-popover);
+  transform-origin: var(--transform-origin);
+  transition:
+    opacity 150ms var(--ease-out),
+    scale 150ms var(--ease-out);
+}
+
+.combo-popup[data-starting-style],
+.combo-popup[data-ending-style] {
+  opacity: 0;
+  scale: 0.97;
+}
+
+/* Closing is faster than opening */
+.combo-popup[data-ending-style] {
+  transition-duration: 100ms;
+}
+
+.combo-list {
+  max-height: min(22rem, var(--available-height));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 4px;
+  scroll-padding: 4px;
+  outline: none;
+}
+
+.combo-list[data-empty] {
+  padding: 0;
+}
+
+.combo-group + .combo-group {
+  margin-top: 4px;
+}
+
+.combo-group-label {
+  position: sticky;
+  top: -4px;
+  z-index: 1;
+  padding: 8px 10px 4px;
+  background: var(--surface);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.combo-item {
+  display: grid;
+  grid-template-columns: 16px 1fr;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: var(--radius-sm);
+  outline: none;
+  cursor: default;
+  user-select: none;
+}
+
+/* Highlight follows the keyboard and the pointer, so it changes instantly */
+.combo-item[data-highlighted] {
+  background: var(--gray-100);
+}
+
+.combo-item-indicator {
+  grid-column: 1;
+  color: var(--accent);
+}
+
+.combo-item-text {
+  grid-column: 2;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+}
+
+.combo-item-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.combo-item-description {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+.combo-empty {
+  padding: 14px 14px;
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .combo-popup[data-starting-style],
+  .combo-popup[data-ending-style] {
+    scale: 1;
+  }
+}

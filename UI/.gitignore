@@ -1,0 +1,8 @@
+node_modules/
+dist/
+
+# Design skills installed for AI coding tools (not part of the app)
+UISkills/
+
+# The root .gitignore ignores every lib/ folder (a Python packaging rule); this one is app code
+!src/lib/

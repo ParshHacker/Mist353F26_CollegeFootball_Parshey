@@ -1,0 +1,9 @@
+gunicorn
+fastapi
+uvicorn[standard]
+python-dotenv
+pymssql
+pyodbc
+requests
+tzdata
+CORS
